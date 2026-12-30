@@ -1,0 +1,220 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل سنة وانت معايا يزوزتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Aref+Ruqaa:wght@700&family=Playfair+Display:ital,wght@0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#5a0f23; --deep:#1c030b; --wine2:#7b1632;
+  --gold:#d4af37; --gold-l:#f7e29a; --gold-d:#9c7a1e; --rose:#f5c6cf;
+  --goldgrad:linear-gradient(120deg,#f7e29a 0%,#d4af37 40%,#9c7a1e 60%,#f7e29a 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:'Cairo',sans-serif;color:var(--rose);
+  background:radial-gradient(ellipse at 50% 20%,#4a0a1c 0%,#2a0610 55%,#14020a 100%) fixed;
+  overflow-x:hidden;padding-bottom:56px;
+}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.screen{min-height:100svh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.screen.on{display:flex}
+
+#count span{
+  font-family:'Playfair Display',serif;font-size:min(46vw,300px);font-weight:700;line-height:1;
+  background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(212,175,55,.55));display:block;animation:pop 1s ease-out both;
+}
+@keyframes pop{0%{transform:scale(.4);opacity:0}25%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+
+.gate-card{
+  max-width:460px;width:100%;padding:34px 24px;border:1px solid var(--gold);border-radius:22px;
+  background:linear-gradient(160deg,rgba(123,22,50,.55),rgba(42,6,16,.8));
+  box-shadow:0 0 40px rgba(212,175,55,.18),inset 0 0 30px rgba(0,0,0,.35);
+}
+.gate-card h2{font-family:'Aref Ruqaa',serif;font-size:clamp(26px,7vw,36px);color:var(--gold-l);line-height:1.6;margin-bottom:20px}
+.gate-card input{
+  width:100%;padding:14px;font:700 22px 'Playfair Display',serif;text-align:center;direction:ltr;
+  background:rgba(0,0,0,.35);border:1px solid var(--gold-d);border-radius:12px;color:var(--gold-l);outline:none;
+}
+.gate-card input:focus{border-color:var(--gold-l);box-shadow:0 0 0 3px rgba(212,175,55,.3)}
+.btn{
+  margin-top:16px;padding:13px 34px;font:700 18px 'Cairo',sans-serif;color:#2a0610;cursor:pointer;border:0;border-radius:999px;
+  background:var(--goldgrad);background-size:200% 100%;box-shadow:0 6px 24px rgba(212,175,55,.35);transition:transform .2s,background-position .6s;
+}
+.btn:hover{transform:translateY(-2px);background-position:100% 0}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+#err{min-height:28px;margin-top:14px;color:var(--rose);font-size:15px}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+.name{
+  font-family:'Aref Ruqaa',serif;font-size:clamp(70px,22vw,150px);line-height:1.25;
+  background:var(--goldgrad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(212,175,55,.4));animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:-220% 0}}
+.age{
+  width:92px;height:92px;border-radius:50%;margin:4px auto 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid var(--gold);background:radial-gradient(circle,rgba(123,22,50,.9),rgba(42,6,16,.9));
+  box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 28px rgba(212,175,55,.35);
+}
+.age b{font:700 36px/1 'Playfair Display',serif;color:var(--gold-l)}
+.age small{font-size:14px;color:var(--rose);margin-top:2px}
+.hb{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(38px,11vw,78px);margin:18px 0 6px;direction:ltr;
+  background:var(--goldgrad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;
+}
+.orn{color:var(--gold);letter-spacing:10px;font-size:18px;margin-bottom:26px}
+#giftBtn{font-size:20px;padding:15px 44px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 6px 40px rgba(247,226,154,.75)}}
+
+#msgWrap{display:none;width:100%;max-width:620px;margin:0 auto;padding:10px 18px 30px}
+#msgWrap.on{display:block}
+.card{
+  padding:28px 22px;border:1px solid var(--gold);border-radius:22px;text-align:right;cursor:pointer;
+  background:linear-gradient(160deg,rgba(123,22,50,.6),rgba(28,3,11,.85));
+  box-shadow:0 0 44px rgba(212,175,55,.18),inset 0 0 30px rgba(0,0,0,.4);
+}
+.card p{font-size:clamp(17px,4.4vw,20px);line-height:2.05;margin-bottom:12px;min-height:1em}
+.card p:first-child{font-family:'Aref Ruqaa',serif;font-size:clamp(26px,7vw,34px);color:var(--gold-l);text-align:center}
+.card p:last-child{margin-bottom:0}
+.caret::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-inline-start:3px;vertical-align:middle;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.from{position:fixed;bottom:12px;left:16px;z-index:60;font:italic 500 15px 'Playfair Display',serif;color:var(--gold);opacity:.9;direction:ltr;text-shadow:0 0 10px rgba(0,0,0,.8)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="count" class="screen on" aria-live="polite"></section>
+
+<section id="gate" class="screen">
+  <div class="gate-card">
+    <h2>امتى اتعرفنا يا أستاذ زياد؟ 🤍</h2>
+    <input id="ans" type="text" inputmode="text" placeholder="يوم/شهر" autocomplete="off" aria-label="الإجابة">
+    <button class="btn" id="go">افتح</button>
+    <div id="err" role="alert"></div>
+  </div>
+</section>
+
+<section id="main" class="screen">
+  <div class="name">زياد</div>
+  <div class="age"><b>18</b><small>سنة</small></div>
+  <div class="hb">Happy Birthday</div>
+  <div class="orn">♥ ✦ ♥</div>
+  <button class="btn" id="giftBtn">خد رسالتك 🎁</button>
+
+  <div id="msgWrap">
+    <div class="card" id="card" title="اضغطي عشان الرسالة تظهر كاملة"></div>
+  </div>
+</section>
+
+<div class="from">From Shahd Elshazly</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const c=$('fx'),g=c.getContext('2d');let W,H,P=[];
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const COLS=['#f7e29a','#d4af37','#ffd76a','#f5c6cf','#c2304f','#ff7a93'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function burst(x,y){
+  const col=COLS[Math.floor(Math.random()*COLS.length)],col2=COLS[Math.floor(Math.random()*COLS.length)];
+  for(let i=0;i<80;i++){
+    const a=Math.random()*6.283,s=rnd(1,6.5);
+    P.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,dk:rnd(.008,.02),col:i%3?col:col2});
+  }
+}
+function launch(x){P.push({r:1,x:x,y:H,px:x,py:H,vx:rnd(-.6,.6),vy:-rnd(9,13),ty:rnd(H*.12,H*.45),col:'#f7e29a'})}
+function finale(n){let i=0;const t=setInterval(()=>{launch(rnd(W*.1,W*.9));if(++i>=n)clearInterval(t)},260)}
+function loop(){
+  g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';g.lineCap='round';
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;
+    if(p.r){
+      if(p.y<=p.ty){burst(p.x,p.y);P.splice(i,1);continue}
+      g.strokeStyle=p.col;g.lineWidth=2.5;
+    }else{
+      p.vy+=.06;p.vx*=.985;p.l-=p.dk;
+      if(p.l<=0){P.splice(i,1);continue}
+      g.globalAlpha=p.l;g.strokeStyle=p.col;g.lineWidth=2;
+    }
+    g.beginPath();g.moveTo(p.px,p.py);g.lineTo(p.x,p.y);g.stroke();g.globalAlpha=1;
+  }
+  g.globalCompositeOperation='source-over';requestAnimationFrame(loop);
+}
+loop();
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
+
+const cnt=$('count');let n=3;
+function tick(){
+  cnt.innerHTML='<span>'+n+'</span>';
+  if(n===0){
+    finale(16);
+    setTimeout(()=>{show('gate');$('ans').focus()},5200);
+    return;
+  }
+  n--;setTimeout(tick,1000);
+}
+tick();
+
+function ok(v){
+  v=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+  const p=v.split(/[\s\/\-.\\،,]+/).filter(Boolean);
+  return p.length>=2&&+p[0]===28&&+p[1]===4;
+}
+function check(){
+  if(ok($('ans').value)){
+    show('main');finale(6);
+  }else{
+    $('err').textContent='لأ يا أستاذ زياد، فكر تاني 😏 (اكتبها كده: يوم/شهر)';
+    const card=document.querySelector('.gate-card');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+  }
+}
+$('go').onclick=check;
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+
+const MSG=[
+ 'زياد أو زوزتي مش هتفرق',
+ 'كل سنه وانت معايا بجد وكل سنه وانت جمبي كده أن شاء الله ويارب كل سنه نفضل مع بعض سوا برغم اي مشكله ✨',
+ 'واتمنالك من قلبي أن السنه الجايه الي عليك تكون مليانه فرح ليك و قله تفكير وعدم تركمات للمواد 😂♥️',
+ 'ومن جوه قلبي بجد صدقني عاوزاك جمبي على طول برغم اي عيب فيك يكفيني بس انك جمبي وده اهم حاجه بنسبالي ♥️',
+ 'بحب فيك دايما انك جدع معايا في اي حاجه رغم أننا لسه متقبلناش بس صدقني كل حاجه فيك بتعجبني اوي كمان ليك دايما كده مزاج تبقي معايا وتطلعني من أي مود انا كنت فيه وحش ويمكن دي اكتر حاجه بحبها فيك عشان كده دائما بحب الجئلك في اي حاجه عندي ♥️',
+ 'بس كده بقا الرساله طولت اوي ومعلش ع الهديه البسيطه جدا دي و عيد ميلاد سعيد ويايا ويا عيلتك ♥️✨'
+];
+let skip=false,busy=false;
+function typeP(el,t){
+  return new Promise(res=>{
+    let i=0;el.classList.add('caret');
+    (function step(){
+      if(skip){el.textContent=t;el.classList.remove('caret');return res()}
+      el.textContent=t.slice(0,++i);
+      if(i>=t.length){el.classList.remove('caret');return res()}
+      setTimeout(step,t[i-1]==='،'||t[i-1]==='.'?160:32);
+    })();
+  });
+}
+$('giftBtn').onclick=async function(){
+  if(busy)return;busy=true;
+  this.style.display='none';document.querySelector('.orn').style.display='none';
+  finale(5);
+  const w=$('msgWrap');w.classList.add('on');
+  const card=$('card');
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  const els=MSG.map(()=>{const p=document.createElement('p');card.appendChild(p);return p});
+  card.onclick=()=>{skip=true};
+  for(let i=0;i<MSG.length;i++){await typeP(els[i],MSG[i]);await new Promise(r=>setTimeout(r,skip?0:350))}
+  card.style.cursor='default';
+  finale(8);
+};
+</script>
+</body>
+</html>
